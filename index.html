@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test de personalidad</title>
+<meta name="claude:search" content="Test orientativo de personalidad para egresados y estudiantes de últimos semestres, inspirado en las preferencias descritas por Myers y Briggs. La persona responde 40 afirmaciones en una escala de siete puntos y obtiene un perfil de cuatro letras, la explicación de cada preferencia, su cuadrante y preguntas de reflexión. Diseño en rojo y blanco con escalas circulares, barra de progreso y fichas de resultados.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: cercano, educativo, serio sin ser clínico — un taller de orientación profesional.
+   IDEA: un cuadernillo de autoevaluación impreso, con escalas para marcar a mano.
+   PICTURE: el propio cuestionario; en la portada, cuatro escalas bipolares dibujadas.
+   COLOUR and TYPE: rojo institucional dominante en bandas, blanco, tinta casi negra; Outfit + Figtree.
+   LAYOUT: una columna tranquila de preguntas; resultados en fichas con barras de preferencia. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#141213);--ink:light-dark(#1d1a1b,#f2eeee);--soft:light-dark(#6b6466,#a9a1a3);--line:light-dark(#e6e1e1,#332e30);--panel:light-dark(#f7f4f3,#1e1b1c);--red:light-dark(#c4122f,#ff5d6c);--redbg:light-dark(#c4122f,#8f0f24);--slate:light-dark(#3d4a5c,#9fb0c8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,system-ui,sans-serif;line-height:1.08;text-wrap:balance;margin:0}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1040px;margin:0 auto}
+button{font:inherit;cursor:pointer}button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.btn{min-height:48px;padding:0 26px;border-radius:999px;border:2px solid var(--red);background:var(--red);color:#fff;font-weight:600}
+.btn.ghost{background:transparent;color:var(--red)}.btn:disabled{opacity:.4;cursor:not-allowed}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--redbg);color:#fff;padding-block:22px}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.top b{font-family:Outfit;font-size:19px}.top span{opacity:.85;font-size:14px}
+</style>
+<header class="top band"><div class="wrap"><b>Ruta de Empleabilidad</b><span>Test orientativo de personalidad</span></div></header>
+
+<!-- INTRO -->
+<style>
+.intro .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
+.intro h1{font-size:clamp(34px,5vw,52px)}.intro h1 em{font-style:normal;color:var(--red)}
+.intro p{max-width:60ch}.meta{display:flex;gap:18px;flex-wrap:wrap;color:var(--soft);font-size:14px;margin:18px 0 26px}
+.dims{background:var(--panel);border-radius:22px;padding:clamp(20px,3vw,34px);display:grid;gap:22px}
+.dim small{display:block;color:var(--soft);font-size:13px;margin-bottom:6px}
+.pole{display:grid;grid-template-columns:7.5em minmax(0,1fr) 7.5em;align-items:center;gap:10px;font-weight:600;font-size:14px}
+.pole span:last-child{text-align:right}
+.track{height:10px;border-radius:9px;background:linear-gradient(90deg,var(--slate),var(--line) 50%,var(--red));position:relative}
+.track i{position:absolute;top:50%;width:22px;height:22px;border-radius:50%;background:var(--bg);border:4px solid var(--ink);transform:translate(-50%,-50%);animation:drift 6s ease-in-out infinite alternate}
+@keyframes drift{from{left:30%}to{left:70%}}
+.note{font-size:13px;color:var(--soft);margin-top:18px;max-width:60ch}
+@media(max-width:700px){.intro .wrap{grid-template-columns:1fr}.pole{grid-template-columns:6em minmax(0,1fr) 6em;font-size:13px}}
+</style>
+<section class="intro band" id="vIntro"><div class="wrap">
+  <div>
+    <h1>¿Cómo es tu <em>personalidad</em>?</h1>
+    <p>Responde 40 afirmaciones y descubre tus preferencias en cuatro dimensiones: de dónde sacas tu energía, cómo procesas la información, cómo tomas decisiones y cómo organizas tu vida. Al final verás tu perfil, lo que significa cada una de tus preferencias y una pregunta para reflexionar.</p>
+    <p>No necesitas experiencia laboral: responde pensando en cómo eres en tu vida diaria, en la universidad y con las personas que te rodean.</p>
+    <div class="meta"><span>⏱ 8 a 10 minutos</span><span>40 afirmaciones</span><span>No hay respuestas correctas o incorrectas.</span></div>
+    <button class="btn" id="start">Comenzar el test</button>
+    <p class="note">Test orientativo, inspirado en las preferencias de personalidad descritas por Isabel Myers y Katharine Briggs. No es una prueba psicológica ni un diagnóstico: es una invitación a conocerte mejor.</p>
+  </div>
+  <div class="dims" aria-hidden="true" id="dimsFig"></div>
+</div></section>
+
+<!-- QUIZ -->
+<style>
+.quiz .wrap{max-width:820px}
+.prog{position:sticky;top:0;z-index:5;background:var(--bg);padding:14px 0;border-bottom:1px solid var(--line)}
+.prog div{display:flex;justify-content:space-between;font-size:14px;color:var(--soft);margin-bottom:8px}
+.bar{height:8px;border-radius:8px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--red);transition:width .4s}
+.q{padding:34px 0;border-bottom:1px solid var(--line);transition:opacity .3s}
+.q.done{opacity:.55}.q.done:hover,.q.done:focus-within{opacity:1}
+.q p{font-size:clamp(18px,2.3vw,21px);font-weight:500;text-align:center;margin:0 auto 20px;max-width:34ch}
+.scale{display:grid;grid-template-columns:7em auto 7em;align-items:center;justify-content:center;gap:10px}
+.scale>span{font-size:14px;font-weight:600}.scale>span:first-child{text-align:right;color:var(--slate)}.scale>span:last-child{color:var(--red)}
+.dots{display:flex;align-items:center;gap:2px}
+.dot{width:48px;height:48px;border:0;background:none;padding:0;display:grid;place-items:center}
+.dot::before{content:"";width:var(--s);height:var(--s);border-radius:50%;border:2.5px solid var(--c);transition:background .15s,transform .15s}
+.dot:hover::before{transform:scale(1.1)}.dot[aria-checked=true]::before{background:var(--c)}
+.nav{display:flex;justify-content:space-between;gap:12px;padding:30px 0 10px;flex-wrap:wrap;align-items:center}
+.nav small{color:var(--soft)}
+@media(max-width:600px){.scale{grid-template-columns:1fr 1fr}.dots{grid-column:1/-1;grid-row:1;justify-content:center}.scale>span:first-child{text-align:left}.scale>span:last-child{text-align:right}.dot{width:42px;height:44px}}
+</style>
+<section class="quiz band" id="vQuiz" hidden><div class="wrap">
+  <div class="prog"><div><span id="pgLbl"></span><span id="pctLbl"></span></div><div class="bar"><i id="barFill"></i></div></div>
+  <div id="qList"></div>
+  <div class="nav"><button class="btn ghost" id="prev">Anterior</button><small id="left"></small><button class="btn" id="next">Siguiente</button></div>
+</div></section>
+
+<!-- RESULTS -->
+<style>
+.res .wrap{display:grid;gap:clamp(26px,4vw,44px)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.code{font-family:Outfit;font-weight:800;font-size:clamp(64px,12vw,120px);line-height:.9;color:var(--red);letter-spacing:.02em}
+.hero h2{font-size:clamp(30px,4vw,44px);margin:10px 0 12px}.hero p{margin:0;max-width:52ch}
+.quad{display:inline-block;margin-top:16px;padding:8px 14px;border-radius:999px;background:var(--panel);font-size:14px;font-weight:600}
+.bars{display:grid;gap:20px;background:var(--panel);border-radius:22px;padding:clamp(20px,3vw,32px)}
+.row h3{font-size:15px;color:var(--soft);font-weight:600;margin-bottom:8px}
+.row .lbl{display:flex;justify-content:space-between;font-weight:600;font-size:14px;margin-bottom:6px;gap:8px}
+.row .t{height:14px;border-radius:9px;background:var(--line);overflow:hidden;display:flex}
+.row .t i{display:block;height:100%}.row small{display:block;margin-top:6px;color:var(--soft);font-size:13px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.card{border:1px solid var(--line);border-radius:18px;padding:22px 24px}
+.card h3{font-size:19px;margin-bottom:10px}.card ul{margin:0;padding-left:1.1em}.card li{margin:4px 0}.card p{margin:0}
+.card.k{border-color:var(--red);border-width:2px}.card.wide{grid-column:1/-1}
+.lt{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--red);color:#fff;font-size:22px;margin-right:12px;vertical-align:middle}
+.bal{margin-top:10px!important;color:var(--soft);font-size:14px}.rq{font-size:18px;font-weight:500;margin-bottom:12px!important}
+.card label{display:block;font-size:14px;color:var(--soft);margin:16px 0 6px}.card textarea{width:100%;font:16px/1.5 Figtree,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;resize:vertical}.card textarea:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.disc{background:var(--panel);border-radius:18px;padding:20px 24px;font-size:15px}
+.acts{display:flex;gap:12px;flex-wrap:wrap;align-items:center}.acts small{color:var(--soft)}
+@media(max-width:760px){.hero,.cards{grid-template-columns:1fr}}
+</style>
+<section class="res band" id="vRes" hidden><div class="wrap">
+  <div class="hero">
+    <div><div class="code" id="rCode"></div><h2 id="rName"></h2><p id="rSum"></p><span class="quad" id="rQuad"></span></div>
+    <div class="bars" id="rBars"></div>
+  </div>
+  <div class="cards" id="rCards"></div>
+  <div class="disc"><strong>Recuerda:</strong> este resultado es orientativo. Las preferencias no son capacidades ni etiquetas fijas: todas las personas usamos ambos polos según la situación y podemos desarrollar los que menos usamos. Si una dimensión salió cerca del 50 %, es probable que te muevas con facilidad entre ambos estilos.</div>
+  <div class="acts"><button class="btn" id="dl" hidden>Descargar mi resultado</button><button class="btn ghost" id="again">Repetir el test</button><small id="copyMsg" role="status"></small></div>
+</div></section>
+
+<script>
+{
+const DIM=[
+ {n:'Energía',q:'¿De dónde sacas tu energía?',a:['E','Extraversión'],b:['I','Introversión']},
+ {n:'Información',q:'¿Cómo procesas la información?',a:['S','Sensación'],b:['N','Intuición']},
+ {n:'Decisiones',q:'¿Cómo tomas decisiones?',a:['T','Pensamiento'],b:['F','Sentimiento']},
+ {n:'Organización',q:'¿Cómo organizas tu vida?',a:['J','Juicio'],b:['P','Percepción']}];
+// d: dimensión, k: 1 = acuerdo suma al primer polo (E,S,T,J); -1 = al segundo (I,N,F,P)
+const RAW=[
+[0,1,'Después de una semana agotadora, me recargo compartiendo con amigos o conocidos.'],
+[1,1,'Antes de empezar una tarea, necesito instrucciones claras y concretas.'],
+[2,1,'Al tomar una decisión importante, le doy más peso a los datos que a cómo se sentirán los demás.'],
+[3,1,'Me gusta planificar mi semana con anticipación.'],
+[0,-1,'Prefiero pensar a solas antes de dar mi opinión en un grupo.'],
+[1,-1,'Me entusiasma imaginar cómo será mi vida dentro de cinco años.'],
+[2,-1,'Me afecta mucho cuando hay tensiones en un grupo del que hago parte.'],
+[3,-1,'Rindo mejor cuando se acerca la fecha de entrega.'],
+[0,1,'En una reunión donde no conozco a nadie, me resulta fácil iniciar conversaciones.'],
+[1,1,'Confío más en lo que he comprobado por experiencia que en las teorías.'],
+[2,1,'Cuando algo no está bien, prefiero decirlo de forma directa, aunque pueda incomodar.'],
+[3,1,'Me siento tranquilo cuando una decisión ya está tomada.'],
+[0,-1,'Disfruto pasar largos ratos concentrado en algo, sin interrupciones.'],
+[1,-1,'A menudo encuentro conexiones entre ideas que parecen no tener relación.'],
+[2,-1,'En un trabajo en grupo, la buena convivencia me importa tanto como la nota.'],
+[3,-1,'Prefiero mantener mis opciones abiertas el mayor tiempo posible.'],
+[0,1,'Suelo pensar en voz alta mientras resuelvo un problema.'],
+[1,1,'Presto atención a detalles que otras personas pasan por alto.'],
+[2,1,'Me resulta natural detectar fallas lógicas en un argumento.'],
+[3,1,'Uso listas, agendas o aplicaciones para organizar mis pendientes.'],
+[0,-1,'Después de un día con mucha gente, necesito tiempo en silencio para recuperarme.'],
+[1,-1,'Me aburro cuando debo repetir el mismo procedimiento una y otra vez.'],
+[2,-1,'Antes de decidir algo, pienso en cómo afectará a las personas cercanas.'],
+[3,-1,'Los cambios de último momento me resultan estimulantes.'],
+[0,1,'En una exposición de clase o de grupo, me gusta ser quien presenta.'],
+[1,1,'Prefiero mejorar algo que ya funciona antes que inventar algo nuevo.'],
+[2,1,'Las normas deben aplicarse igual para todos, sin excepciones.'],
+[3,1,'Termino una tarea antes de empezar la siguiente.'],
+[0,-1,'Prefiero escribir un mensaje antes que hacer una llamada.'],
+[1,-1,'Cuando leo un texto, me interesa más la idea general que los datos puntuales.'],
+[2,-1,'Suelo ponerme en el lugar del otro antes de opinar.'],
+[3,-1,'Me gusta improvisar y adaptarme sobre la marcha.'],
+[0,1,'Cuando llego a un grupo nuevo, busco conocer pronto a muchas personas.'],
+[1,1,'Me describo como una persona práctica y realista.'],
+[2,1,'En una discusión me importa más llegar a la conclusión correcta que mantener a todos contentos.'],
+[3,1,'Mi espacio de estudio o de trabajo suele estar ordenado.'],
+[0,-1,'Prefiero pocas conversaciones profundas a muchas conversaciones breves.'],
+[1,-1,'Disfruto explorar posibilidades aunque no tengan una aplicación inmediata.'],
+[2,-1,'Mis valores personales pesan mucho cuando tomo decisiones importantes.'],
+[3,-1,'Las rutinas estrictas me hacen sentir limitado.']];
+const Q=RAW.map(([d,k,t])=>({d,k,t})),PER=8,PAGES=Q.length/PER;
+const QUAD={IS:['Reflexivo y realista','Práctico y cuidadoso: valora lo comprobado y quiere entender bien antes de actuar.'],
+ IN:['Reflexivo e innovador','Le interesan las ideas y las posibilidades; piensa a fondo antes de proponer.'],
+ ES:['Activo y realista','Pragmático y orientado a resultados concretos: aprende haciendo.'],
+ EN:['Activo e innovador','Impulsa el cambio, ve oportunidades y moviliza a otros alrededor de nuevas ideas.']};
+const P={
+ISTJ:['El Responsable Metódico','Eres una persona responsable y metódica, que cumple lo que promete y se apoya en hechos comprobados. Valoras el orden, la constancia y las cosas bien hechas.','¿En qué momentos tu necesidad de orden te ha ayudado, y en cuáles te ha impedido probar algo nuevo?'],
+ISFJ:['El Apoyo Constante','Eres atento a las necesidades de los demás, discreto y comprometido con quienes te rodean. Recuerdas los detalles que hacen sentir bien a otros.','¿Te das el mismo cuidado y la misma dedicación que les das a los demás?'],
+INFJ:['El Guía Inspirador','Buscas sentido en lo que haces y te motiva contribuir al crecimiento de otras personas. Combinas una mirada profunda con ideales firmes.','¿Qué propósito te mueve hoy, y qué paso concreto podrías dar esta semana para acercarte a él?'],
+INTJ:['El Planificador Visionario','Eres independiente y estratégico: imaginas cómo mejorar las cosas y trazas un plan para lograrlo. Disfrutas los retos intelectuales.','¿Cuándo fue la última vez que una opinión distinta a la tuya te hizo cambiar de plan?'],
+ISTP:['El Solucionador Técnico','Eres analítico y práctico: disfrutas entender cómo funcionan las cosas y resolver problemas en el momento. Mantienes la calma cuando algo sale mal.','Cuando prefieres resolver todo por tu cuenta, ¿cómo les haces saber a los demás lo que piensas o necesitas?'],
+ISFP:['El Creador Sensible','Eres amable, observador y fiel a tus valores. Te expresas más con lo que haces que con lo que dices y disfrutas el presente.','¿Qué cosas que te importan de verdad todavía no has compartido con los demás?'],
+INFP:['El Idealista Comprometido','Te guían tus valores: eres creativo y tienes una gran capacidad para comprender a los demás. Buscas coherencia entre lo que piensas y lo que haces.','¿Cómo manejas los momentos en que la realidad no coincide con tus ideales?'],
+INTP:['El Investigador Curioso','Te apasiona entender ideas y teorías. Analizas con precisión, cuestionas lo establecido y la curiosidad es tu motor.','¿Qué idea que te ronda la cabeza podrías llevar a la práctica, aunque todavía no esté perfecta?'],
+ESTP:['El Resolutivo','Eres enérgico y práctico: actúas rápido, aprendes haciendo y te desenvuelves bien en situaciones que cambian.','¿Qué decisión reciente habrías tomado distinto si te hubieras detenido un momento más a pensarla?'],
+ESFP:['El Dinamizador','Eres espontáneo, cercano y entusiasta. Disfrutas la compañía de otros y le das vida a los grupos de los que haces parte.','¿Qué meta a largo plazo te gustaría alcanzar, y qué hábito te ayudaría a sostenerla?'],
+ENFP:['El Explorador de Ideas','Eres creativo y entusiasta: ves posibilidades en todas partes y te gusta conectar personas con ideas.','De todos los proyectos que te emocionan, ¿cuál merece que lo lleves hasta el final?'],
+ENTP:['El Retador Creativo','Eres ingenioso y curioso: te gusta cuestionar lo establecido, debatir y proponer alternativas.','¿Cuándo el debate te ha acercado a los demás y cuándo te ha alejado?'],
+ESTJ:['El Organizador','Eres práctico y decidido: pones orden, defines responsabilidades y haces que las cosas sucedan.','¿Cómo reaccionas cuando otras personas hacen las cosas de una manera distinta a la tuya?'],
+ESFJ:['El Articulador de Grupos','Eres sociable y servicial: creas ambientes de cooperación y te ocupas de que todos estén bien.','¿Qué decisión has postergado por temor a incomodar a alguien?'],
+ENFJ:['El Mentor','Eres carismático y empático: motivas a otros a crecer y unes al grupo alrededor de un propósito común.','Tú que sueles apoyar a los demás, ¿a quién acudes cuando eres tú quien necesita apoyo?'],
+ENTJ:['El Conductor de Proyectos','Eres estratégico y decidido: asumes el liderazgo, te fijas metas ambiciosas y organizas lo necesario para alcanzarlas.','¿Cómo equilibras tus metas con las necesidades y los ritmos de las personas que te rodean?']};
+const EXP={E:'Te orientas hacia el mundo exterior: las personas, la conversación y la acción te dan energía. Sueles pensar mientras hablas.',
+I:'Te orientas hacia tu mundo interior: la reflexión y los espacios tranquilos te recargan. Sueles pensar antes de hablar.',
+S:'Te fijas en lo concreto: los hechos, los detalles y lo que puedes comprobar. Confías en la experiencia.',
+N:'Te fijas en los patrones y las posibilidades: en lo que algo podría llegar a ser. Confías en tus ideas e intuiciones.',
+T:'Decides a partir de la lógica y de criterios objetivos. Buscas lo que es justo y coherente.',
+F:'Decides teniendo en cuenta tus valores y el impacto en las personas. Buscas la armonía y el respeto.',
+J:'Prefieres la estructura: planificar, decidir y cerrar pendientes te da tranquilidad.',
+P:'Prefieres la flexibilidad: mantener opciones abiertas y adaptarte sobre la marcha te resulta natural.'};
+const $=id=>document.getElementById(id),KEY='rutaPersonalidad.v1';
+let ans=Array(Q.length).fill(null),page=0;
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&Array.isArray(s.ans)&&s.ans.length===Q.length){ans=s.ans;page=Math.min(s.page|0,PAGES-1)}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({ans,page}))}catch(e){}};
+$('dimsFig').innerHTML=DIM.map((d,i)=>`<div class="dim"><small>${d.q}</small><div class="pole"><span>${d.a[1]}</span><div class="track"><i style="animation-delay:-${i*1.6}s"></i></div><span>${d.b[1]}</span></div></div>`).join('');
+const SZ=[34,29,24,20,24,29,34];
+const views=v=>{['vIntro','vQuiz','vRes'].forEach(x=>$(x).hidden=x!==v);window.scrollTo(0,0)};
+function renderPage(){
+ const s=page*PER;
+ $('qList').innerHTML=Q.slice(s,s+PER).map((q,j)=>{const i=s+j;return `<div class="q${ans[i]!==null?' done':''}" id="q${i}"><p>${q.t}</p><div class="scale"><span>En desacuerdo</span><div class="dots" role="radiogroup" aria-label="${q.t}">${SZ.map((z,v)=>`<button class="dot" role="radio" data-i="${i}" data-v="${v}" aria-checked="${ans[i]===v}" aria-label="${['Totalmente en desacuerdo','En desacuerdo','Algo en desacuerdo','Neutral','Algo de acuerdo','De acuerdo','Totalmente de acuerdo'][v]}" style="--s:${z}px;--c:${v<3?'var(--slate)':v>3?'var(--red)':'var(--soft)'}"></button>`).join('')}</div><span>De acuerdo</span></div></div>`}).join('');
+ status();
+}
+function status(){
+ const s=page*PER,miss=ans.slice(s,s+PER).filter(a=>a===null).length,done=ans.filter(a=>a!==null).length;
+ $('pgLbl').textContent=`Página ${page+1} de ${PAGES}`;$('pctLbl').textContent=Math.round(done/Q.length*100)+' % completado';
+ $('barFill').style.width=done/Q.length*100+'%';
+ $('next').disabled=miss>0;$('next').textContent=page===PAGES-1?'Ver mi resultado':'Siguiente';
+ $('left').textContent=miss?`Te faltan ${miss} por responder`:'¡Listo! Puedes continuar';
+ $('prev').style.visibility=page?'visible':'hidden';
+}
+$('qList').addEventListener('click',e=>{
+ const b=e.target.closest('.dot');if(!b)return;
+ const i=+b.dataset.i,v=+b.dataset.v;ans[i]=v;save();
+ b.parentNode.querySelectorAll('.dot').forEach(x=>x.setAttribute('aria-checked',x===b));
+ $('q'+i).classList.add('done');status();
+ const nx=$('q'+(i+1));if(nx&&ans[i+1]===null&&nx.parentNode===$('qList'))nx.scrollIntoView({behavior:'smooth',block:'center'});
+ else if(!$('next').disabled)$('next').scrollIntoView({behavior:'smooth',block:'center'});
+});
+$('start').onclick=()=>{views('vQuiz');renderPage()};
+$('prev').onclick=()=>{if(page){page--;save();renderPage();window.scrollTo(0,0)}};
+$('next').onclick=()=>{if(page<PAGES-1){page++;save();renderPage();window.scrollTo(0,0)}else showRes()};
+$('again').onclick=()=>{ans=Array(Q.length).fill(null);page=0;save();views('vIntro')};
+let summary='',rep=null;
+function showRes(){
+ const sc=[0,0,0,0];Q.forEach((q,i)=>{sc[q.d]+=(ans[i]-3)*q.k});
+ const max=Q.filter(q=>q.d===0).length*3;
+ const r=DIM.map((d,i)=>{const pa=Math.round(50+sc[i]/max*50),first=pa>=50;return{d,pa,L:first?d.a:d.b,pct:first?pa:100-pa}});
+ const code=r.map(x=>x.L[0]).join(''),p=P[code],qd=QUAD[code[0]+code[1]];
+ $('rCode').textContent=code;$('rName').textContent=p[0];$('rSum').textContent=p[1];
+ $('rQuad').textContent=`Cuadrante ${code[0]}${code[1]} · ${qd[0]}`;
+ $('rBars').innerHTML=r.map(x=>`<div class="row"><h3>${x.d.n}</h3><div class="lbl"><span>${x.d.a[0]} · ${x.d.a[1]}</span><span>${x.d.b[1]} · ${x.d.b[0]}</span></div><div class="t"><i style="width:${x.pa}%;background:${x.pa>=50?'var(--red)':'var(--slate)'};opacity:${x.pa>=50?1:.35}"></i><i style="width:${100-x.pa}%;background:${x.pa<50?'var(--red)':'var(--slate)'};opacity:${x.pa<50?1:.35}"></i></div><small>${x.pct} % ${x.L[1]}${x.pct<56?' · cerca del equilibrio':''}</small></div>`).join('');
+ $('rCards').innerHTML=r.map(x=>`<div class="card"><h3><span class="lt">${x.L[0]}</span>${x.L[1]}</h3><p>${EXP[x.L[0]]}</p>${x.pct<56?'<p class="bal">Tu resultado está cerca del equilibrio: es probable que uses ambos estilos según la situación.</p>':''}</div>`).join('')+`<div class="card wide"><h3>Tu cuadrante: ${qd[0]}</h3><p>${qd[1]} Tus preferencias de energía (${code[0]}) y de información (${code[1]}) marcan tu estilo general; las de decisión (${code[2]}) y organización (${code[3]}) le dan matices.</p></div><div class="card wide k"><h3>Para reflexionar</h3><p class="rq">${p[2]}</p><p class="rq">¿Te reconoces en este resultado? ¿Qué parte describe bien cómo eres y cuál no tanto?</p><label for="notes">Escribe tu reflexión (opcional, solo se guarda en este navegador)</label><textarea id="notes" rows="4"></textarea></div>`;
+ const nt=$('notes');try{nt.value=localStorage.getItem(KEY+'.notas')||''}catch(e){}
+ nt.addEventListener('input',()=>{try{localStorage.setItem(KEY+'.notas',nt.value)}catch(e){}});
+ summary=`Mi resultado en el test orientativo de personalidad (Ruta de Empleabilidad): ${code} · ${p[0]}. ${r.map(x=>`${x.d.n}: ${x.pct} % ${x.L[1]}`).join('; ')}.`;
+ rep={code,p,qd,r};
+ $('copyMsg').textContent='';views('vRes');
+}
+let dlNs=null;const dlb=$('dl');
+if(window.claude&&typeof claude.use==='function'){claude.use('downloads').then(d=>{dlNs=d;dlb.hidden=!d}).catch(()=>{})}else dlb.hidden=false;
+const pdfEsc=t=>t.replace(/[\u2018\u2019]/g,"'").replace(/[\u201C\u201D]/g,'"').replace(/[\u2013\u2014]/g,'-').replace(/\u2026/g,'...').replace(/[\\()]/g,'\\$&').replace(/[^\x20-\x7e]/g,ch=>{const c=ch.charCodeAt(0);return c>=160&&c<256?'\\'+c.toString(8).padStart(3,'0'):'?'});
+const makePdf=()=>{const{code,p,qd,r}=rep;let nt='';try{nt=$('notes').value.trim()}catch(e){}
+ const B=[],add=(t,s=11,b=0,c=0,sp=0)=>B.push({t,s,b,c,sp});
+ add('Test orientativo de personalidad',20,1);add('Ruta de Empleabilidad · '+new Date().toLocaleDateString('es-CO'),10,0,0,4);
+ add(code,40,1,1,20);add(p[0],16,1,0,6);add(p[1],11,0,0,4);
+ add('Tus preferencias',14,1,1,18);r.forEach(x=>{add(`${x.d.n}: ${x.pct} % ${x.L[1]} (${x.L[0]})${x.pct<56?' · cerca del equilibrio':''}`,11,1,0,8);add(EXP[x.L[0]])});
+ add(`Tu cuadrante: ${code[0]}${code[1]} · ${qd[0]}`,14,1,1,18);add(qd[1],11,0,0,4);
+ add('Para reflexionar',14,1,1,18);add('- '+p[2],11,0,0,4);add('- ¿Te reconoces en este resultado? ¿Qué parte describe bien cómo eres y cuál no tanto?',11,0,0,4);
+ add('Tu reflexión',14,1,1,18);(nt||'(Sin escribir)').split(/\r?\n/).forEach((l,i)=>add(l,11,0,0,i?0:4));
+ add('Recuerda: este resultado es orientativo. Las preferencias no son capacidades ni etiquetas fijas: todas las personas usamos ambos polos según la situación y podemos desarrollar los que menos usamos.',9,0,0,22);
+ const W=483,pages=[];let cur,y;const np=()=>{cur=[];pages.push(cur);y=786};np();
+ B.forEach(o=>{y-=o.sp;const max=Math.max(10,Math.floor(W/(o.s*(o.b?.6:.53))));let ln='';const lines=[];o.t.split(' ').forEach(w=>{if(ln&&(ln+' '+w).length>max){lines.push(ln);ln=w}else ln=ln?ln+' '+w:w});lines.push(ln);
+  lines.forEach(l=>{const lh=o.s*1.35;if(y-lh<56)np();y-=lh;cur.push(`${o.c?'0.769 0.071 0.184':'0.114 0.102 0.106'} rg BT /F${o.b?2:1} ${o.s} Tf 56 ${y.toFixed(1)} Td (${pdfEsc(l)}) Tj ET`)})});
+ const ob=[];ob[1]='<< /Type /Catalog /Pages 2 0 R >>';ob[3]='<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>';ob[4]='<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>';
+ const kids=[];pages.forEach((pg,i)=>{const po=5+2*i,co=6+2*i,s=pg.join('\n');kids.push(po+' 0 R');ob[po]=`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ${co} 0 R >>`;ob[co]=`<< /Length ${s.length} >>\nstream\n${s}\nendstream`});
+ ob[2]=`<< /Type /Pages /Kids [${kids.join(' ')}] /Count ${pages.length} >>`;
+ let o='%PDF-1.4\n';const off=[];for(let i=1;i<ob.length;i++){off.push(o.length);o+=`${i} 0 obj\n${ob[i]}\nendobj\n`}
+ const xr=o.length;o+=`xref\n0 ${ob.length}\n0000000000 65535 f \n`+off.map(x=>String(x).padStart(10,'0')+' 00000 n \n').join('')+`trailer\n<< /Size ${ob.length} /Root 1 0 R >>\nstartxref\n${xr}\n%%EOF`;
+ return o};
+dlb.onclick=async()=>{if(!rep)return;const name=`resultado-personalidad-${rep.code}.pdf`;let data;try{data=makePdf()}catch(e){$('copyMsg').textContent='No se pudo crear el PDF.';return}
+ if(dlNs){try{await dlNs.save({filename:name,data});$('copyMsg').textContent='Resultado descargado.'}catch(e){const c=e&&e.code;$('copyMsg').textContent=c==='declined'?'Descarga cancelada.':c==='rate_limited'?'Espera un momento e inténtalo de nuevo.':'No se pudo descargar aquí.';if(['unavailable','not_granted','capability_disabled','capability_removed','host_unavailable'].includes(c))dlb.hidden=true}}
+ else{try{const bytes=Uint8Array.from(data,ch=>ch.charCodeAt(0)&255);const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([bytes],{type:'application/pdf'}));a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);$('copyMsg').textContent='Resultado descargado.'}catch(e){$('copyMsg').textContent='No se pudo descargar.'}}};
+}
+</script>
+</body>
+</html>
